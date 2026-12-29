@@ -1,0 +1,103 @@
+{
+  "schema": "wellmanifest.dockuri/manifest/v1",
+  "app": "wellmanifest-git-lifecycle",
+  "repository": "https://github.com/wellmanifest/git-lifecycle",
+  "authority": "catalog_only_no_execution_grant",
+  "grants_execution_authority": false,
+  "operations": [
+    {
+      "id": "git_lifecycle_run_all",
+      "name": "git_lifecycle_run_all",
+      "uri": "proc://wellmanifest-git-lifecycle/conformance/run-all/v1",
+      "desc": "Run all read-only git-lifecycle conformance and adversarial checks.",
+      "effects": ["read"],
+      "runtimeRef": "standard/conformance.py:run_all",
+      "tags": ["git-lifecycle", "conformance"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [],
+        "properties": {}
+      },
+      "outputSchema": {
+        "type": "object"
+      }
+    },
+    {
+      "id": "git_lifecycle_initial_ref_run_all",
+      "name": "git_lifecycle_initial_ref_run_all",
+      "uri": "proc://wellmanifest-git-lifecycle/initial-ref/run-all/v1",
+      "desc": "Run all read-only repository initial-ref conformance checks.",
+      "effects": ["read"],
+      "runtimeRef": "standard/initial_ref_conformance.py:run_all",
+      "tags": ["git-lifecycle", "initial-ref", "conformance"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [],
+        "properties": {}
+      },
+      "outputSchema": {
+        "type": "object"
+      }
+    },
+    {
+      "id": "git_lifecycle_repo_hygiene_self_test",
+      "name": "git_lifecycle_repo_hygiene_self_test",
+      "uri": "proc://wellmanifest-git-lifecycle/repo-hygiene/self-test/v1",
+      "desc": "Run read-only repository hygiene self-test checks.",
+      "effects": ["read"],
+      "runtimeRef": "standard/repo_hygiene.py:self_test",
+      "tags": ["git-lifecycle", "repo-hygiene", "conformance"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [],
+        "properties": {}
+      },
+      "outputSchema": {
+        "type": "object"
+      }
+    },
+    {
+      "id": "git_lifecycle_canonical",
+      "name": "git_lifecycle_canonical",
+      "uri": "proc://wellmanifest-git-lifecycle/canonical/encode/v1",
+      "desc": "Encode a JSON value into deterministic canonical UTF-8 bytes.",
+      "effects": ["pure"],
+      "runtimeRef": "standard/conformance.py:canonical",
+      "tags": ["git-lifecycle", "canonical"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["value"],
+        "properties": {
+          "value": {"type": "object"}
+        }
+      },
+      "outputSchema": {
+        "type": "string"
+      }
+    },
+    {
+      "id": "git_lifecycle_digest",
+      "name": "git_lifecycle_digest",
+      "uri": "proc://wellmanifest-git-lifecycle/canonical/digest/v1",
+      "desc": "Compute the lowercase SHA-256 hex digest of canonical bytes.",
+      "effects": ["pure"],
+      "runtimeRef": "standard/conformance.py:digest",
+      "tags": ["git-lifecycle", "digest"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["value"],
+        "properties": {
+          "value": {"type": "string"}
+        }
+      },
+      "outputSchema": {
+        "type": "string"
+      }
+    }
+  ]
+}
